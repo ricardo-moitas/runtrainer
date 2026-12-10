@@ -1,4 +1,18 @@
 <div class="container mt-5 text-center">
+  <div class="avatar-wrapper">
+    <% if current_user.photo.attached? %>
+        <%= image_tag current_user.photo, class: "avatar" %>
+        <%= link_to edit_user_registration_path, class: "edit-avatar" do %>
+          <i class="fa-solid fa-pencil"></i>
+        <% end %>
+    <% else %>
+        <%= content_tag :div, current_user.name.first.capitalize , class: "avatar-default" %>
+        <%= link_to edit_user_registration_path, class: "edit-avatar" do %>
+          <i class="fa-solid fa-pencil"></i>
+        <% end %>
+    <% end %>
+  </div>
+
   <h1 class="text-neon">
     <span style="color: white; font-weight: bold;">> </span><%= @runs.any? ? "Your Training Logs" : "Ready to Start?" %><span style="color: white; font-weight: bold;"> <</span>
   </h1>

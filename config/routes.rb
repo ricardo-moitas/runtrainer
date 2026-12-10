@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   get "dashboard", to: "pages#dashboard"
-  resources :runs, only: [:new, :create, :show] do
+  resources :runs, only: [:new, :create, :show, :destroy] do
     member do
       get :chat, to: 'chats#chat'
       post :chat, to: 'chats#create'
