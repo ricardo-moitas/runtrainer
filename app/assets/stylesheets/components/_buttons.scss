@@ -68,6 +68,21 @@
   }
 }
 
+.btn-delete {
+  border-color: $color-danger;
+  color: $color-danger;
+
+  &:hover {
+    background-color: $color-danger;
+    border-color: $color-danger;
+    color: white;
+  }
+}
+
+.btn-update {
+  width: 100%;
+}
+
 .ai-analyze-btn {
   display: flex;
   align-items: center;

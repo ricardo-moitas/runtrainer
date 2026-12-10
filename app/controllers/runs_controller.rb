@@ -23,6 +23,12 @@ class RunsController < ApplicationController
     @run = current_user.runs.find(params[:id])
   end
 
+  def destroy
+    @run = current_user.runs.find(params[:id])
+    @run.destroy
+    redirect_to dashboard_path
+  end
+
   private
 
   def run_params
